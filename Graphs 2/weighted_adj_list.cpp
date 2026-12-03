@@ -5,7 +5,7 @@ using namespace std;
 
 vector<list<pair<int, int>>> graph;
 int v;
-void add_edge(int src, int dest, int wt, bool bi_dir = "true") {
+void add_edge(int src, int dest, int wt, bool bi_dir = true) {
     graph[src].push_back({dest, wt});
     if(bi_dir) {
         graph[dest].push_back({src, wt});

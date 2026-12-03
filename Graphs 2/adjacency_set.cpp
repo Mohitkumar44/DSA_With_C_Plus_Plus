@@ -6,7 +6,7 @@ using namespace std;
 
 vector<unordered_set<int>> graph;
 int v;
-void add_edge(int src, int dest, bool bi_dir = "true") {
+void add_edge(int src, int dest, bool bi_dir = true) {
     graph[src].insert(dest);
     if(bi_dir) {
         graph[dest].insert(src);

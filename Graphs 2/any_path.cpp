@@ -8,7 +8,7 @@ vector<list<int>> graph;
 unordered_set<int> visited;
 
 int v;
-void add_edge(int src, int dest, bool bi_dir = "true") {
+void add_edge(int src, int dest, bool bi_dir = true) {
     graph[src].push_back(dest);
     if(bi_dir) {
         graph[dest].push_back(src);
