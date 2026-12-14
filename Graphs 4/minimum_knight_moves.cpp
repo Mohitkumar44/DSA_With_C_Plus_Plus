@@ -2,6 +2,7 @@
 #include<queue>
 #include<climits>
 #include<set>
+#include<vector>
 using namespace std;
 
 class solution {
@@ -18,7 +19,9 @@ public:
         q.push({INT_MAX, INT_MAX});
 
         int cnt = 0;
-
+        
+        vector<vector<int>> dir = {{1, 2}, {1, -2}, {2, 1}, {2, -1}, {-1, 2}, {-1, -2}, {-2, 1}, {-2, -1}};
+        
         while(q.size()) {
             auto cell = q.front();
             q.pop();
@@ -37,39 +40,16 @@ public:
             if(i == x && j == y) {
                 return cnt;
             }
-            
-            if(visited.find({i + 1, j + 2}) == visited.end()) {
-                q.push({i + 1, j + 2});
-                visited.insert({i + 1, j + 2});
-            } 
-            if(visited.find({i + 1, j - 2}) == visited.end()) {
-                q.push({i + 1, j - 2});
-                visited.insert({i + 1, j - 2});
-            } 
-            if(visited.find({i + 2, j + 1}) == visited.end()) {
-                q.push({i + 2, j + 1});
-                visited.insert({i + 2, j + 1});
-            } 
-            if(visited.find({i + 2, j - 1}) == visited.end()) {
-                q.push({i + 2, j - 1});
-                visited.insert({i + 2, j - 1});
-            } 
-            if(visited.find({i - 1, j + 2}) == visited.end()) {
-                q.push({i - 1, j + 2});
-                visited.insert({i - 1, j + 2});
-            } 
-            if(visited.find({i - 1, j - 2}) == visited.end()) {
-                q.push({i - 1, j - 2});
-                visited.insert({i - 1, j - 2});
-            } 
-            if(visited.find({i - 2, j + 1}) == visited.end()) {
-                q.push({i - 2, j + 1});
-                visited.insert({i - 2, j + 1});
-            } 
-            if(visited.find({i - 2, j - 1}) == visited.end()) {
-                q.push({i - 2, j - 1});
-                visited.insert({i - 2, j - 1});
-            } 
+
+            for(int d = 0; d < 8; d++) {
+                int r = i + dir[d][0];
+                int c = j + dir[d][1];
+
+                if(visited.find({r, c}) != visited.end()) continue;
+
+                visited.insert({r, c});
+                q.push({r, c});
+            }
 
         }
 
